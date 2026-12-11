@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Browser captures and generated vendor payloads
+_external/
+cdn-cgi/
+__data/
+
+# Local module installs can be large and machine-specific
+.jurisd/
+modules/*.parquet
+modules/*.jsonl

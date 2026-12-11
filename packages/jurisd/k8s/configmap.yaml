@@ -1,0 +1,52 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jurisd-config
+  namespace: jurisd
+  labels:
+    app: jurisd
+data:
+  # AustLII Configuration
+  AUSTLII_SEARCH_BASE: "https://www.austlii.edu.au/cgi-bin/sinosrch.cgi"
+  AUSTLII_REFERER: "https://www.austlii.edu.au/forms/search1.html"
+  AUSTLII_USER_AGENT: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  AUSTLII_TIMEOUT: "60000"
+
+  # Default Settings
+  DEFAULT_SEARCH_LIMIT: "10"
+  MAX_SEARCH_LIMIT: "50"
+  DEFAULT_OUTPUT_FORMAT: "json"
+  DEFAULT_SORT_BY: "auto"
+
+  # Node Environment
+  NODE_ENV: "production"
+
+  # Writable state dir on the read-only-rootfs pod. The citation cache (and its
+  # sources/ subdir) default to the process cwd (/app), which is read-only in
+  # the deployment; point them at the /data emptyDir mount instead.
+  AUSLAW_CACHE_DIR: "/data/cache"
+
+  # Transport: http for k8s deployment, stdio for local MCP usage
+  MCP_TRANSPORT: "http"
+
+  # config.yaml content
+  config.yaml: |
+    ---
+    # jurisd Configuration
+    server:
+      name: jurisd
+      version: 0.2.0
+      description: Australian legislation and case law searcher with document retrieval.
+
+    austlii:
+      searchBase: ${AUSTLII_SEARCH_BASE:-https://www.austlii.edu.au/cgi-bin/sinosrch.cgi}
+      referer: ${AUSTLII_REFERER:-https://www.austlii.edu.au/forms/search1.html}
+      userAgent: ${AUSTLII_USER_AGENT:-Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36}
+      timeout: ${AUSTLII_TIMEOUT:-60000}
+
+    defaults:
+      searchLimit: ${DEFAULT_SEARCH_LIMIT:-10}
+      maxSearchLimit: ${MAX_SEARCH_LIMIT:-50}
+      outputFormat: ${DEFAULT_OUTPUT_FORMAT:-json}
+      sortBy: ${DEFAULT_SORT_BY:-auto}

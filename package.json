@@ -1,0 +1,21 @@
+{
+  "name": "legalai-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo foundation for source-backed Australian legal information tooling.",
+  "workspaces": ["packages/jurisd"],
+  "scripts": {
+    "install:all": "npm ci --legacy-peer-deps",
+    "build": "npm run build --workspace jurisd",
+    "test": "npm test --workspace jurisd && npm run test:python",
+    "test:ts": "npm test --workspace jurisd",
+    "test:python": "python3 -m unittest discover -s services/justiceos/tests -v",
+    "lint": "npm run lint --workspace jurisd",
+    "format:check": "npm run format:check --workspace jurisd",
+    "check": "npm run build && npm test && npm run lint && npm run format:check"
+  },
+  "engines": {
+    "node": ">=20.18.1",
+    "python": ">=3.10"
+  }
+}

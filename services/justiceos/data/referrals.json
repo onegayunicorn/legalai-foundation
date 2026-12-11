@@ -1,0 +1,11 @@
+[
+  {"id":"emergency-000","name":"Emergency (police, fire, ambulance)","phone":"000","category":"emergency","hours":"24/7","url":null,"source":"national emergency number","verified_at":null},
+  {"id":"lifeline","name":"Lifeline","phone":"13 11 14","category":"crisis","hours":null,"url":null,"source":"author knowledge; confirm","verified_at":null},
+  {"id":"1800respect","name":"1800RESPECT","phone":"1800 737 732","category":"family-violence","hours":null,"url":null,"source":"author knowledge; confirm","verified_at":null},
+  {"id":"dvconnect-womensline","name":"DVConnect Womensline","phone":"1800 811 811","category":"family-violence","hours":null,"url":null,"source":"author knowledge; confirm","verified_at":null},
+  {"id":"laq-info-line","name":"Legal Aid Queensland - Legal Information Line","phone":"1300 65 11 88","category":"legal-aid","hours":"confirm on LAQ site","url":"https://www.legalaid.qld.gov.au/","source":"pasted blueprint; UNVERIFIED","verified_at":null},
+  {"id":"laq-atsi-line","name":"LAQ - Aboriginal and Torres Strait Islander Information Line","phone":"1300 65 01 43","category":"legal-aid","hours":null,"url":"https://www.legalaid.qld.gov.au/","source":"pasted blueprint; UNVERIFIED","verified_at":null},
+  {"id":"laq-youth","name":"LAQ - Youth Legal Advice Hotline","phone":"1800 527 527","category":"legal-aid","hours":null,"url":"https://www.legalaid.qld.gov.au/","source":"pasted blueprint; UNVERIFIED","verified_at":null},
+  {"id":"laq-drug-diversion","name":"LAQ - Drug Diversion Legal Advice Line","phone":"1300 004 924","category":"legal-aid","hours":null,"url":"https://www.legalaid.qld.gov.au/","source":"pasted blueprint; UNVERIFIED","verified_at":null},
+  {"id":"laq-disaster","name":"LAQ - Disaster Legal Helpline","phone":"1300 527 700","category":"legal-aid","hours":null,"url":"https://www.legalaid.qld.gov.au/","source":"pasted blueprint; UNVERIFIED","verified_at":null}
+]

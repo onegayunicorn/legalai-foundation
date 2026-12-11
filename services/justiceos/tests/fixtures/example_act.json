@@ -1,0 +1,9 @@
+{
+  "instrument": {"id": "test-example-act-2000", "jurisdiction": "AU-QLD", "title": "Example Act 2000"},
+  "version": {"version_date": "2024-01-01", "status": "current", "source_url": "https://example.invalid/test-fixture"},
+  "provisions": [
+    {"section": "1", "subsection": "", "heading": "Short title", "text": "[SYNTHETIC TEST FIXTURE, not real law] This Act may be cited as the Example Act 2000."},
+    {"section": "12", "subsection": "(1)", "heading": "Repairs", "text": "[SYNTHETIC TEST FIXTURE, not real law] A lessor must keep the premises in good repair, including the roof."},
+    {"section": "12", "subsection": "(2)", "heading": "Repairs", "text": "[SYNTHETIC TEST FIXTURE, not real law] A lessee must give written notice of a needed repair."}
+  ]
+}
