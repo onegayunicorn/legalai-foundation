@@ -848,7 +848,10 @@
         <p id="accountHint" class="modal-hint" data-i18n="account.intro">Create or sign in to a local workspace profile, then connect GitHub separately to commit and publish the app.</p>
         <section class="settings-install" aria-labelledby="installSettingsTitle">
           <div><strong id="installSettingsTitle" data-i18n="pwa.settingsTitle">Install this app</strong><p data-i18n="pwa.settingsHelp">Add Caseboard to your device for quick access.</p></div>
-          <button id="installApp" class="install-app" type="button" data-i18n="pwa.install" hidden="">Install app</button>
+          <button id="installApp" class="install-app" type="button" hidden="">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4-4 4 4 4-4M5 19h14"></path></svg>
+            <span data-i18n="pwa.install">Install app</span>
+          </button>
         </section>
         <section class="workspace-auth" aria-labelledby="workspaceAuthTitle">
           <div class="workspace-auth-heading"><h3 id="workspaceAuthTitle" data-i18n="account.localTitle">Workspace profile</h3><p data-i18n="account.localIntro">Optional local sign-up/sign-in for this workspace prototype. This is not a remote account and does not verify email.</p></div>

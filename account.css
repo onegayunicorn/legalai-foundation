@@ -1,6 +1,12 @@
 .account-open, .install-app { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--text); background: var(--surface); font-size: 10px; font-weight: 700; cursor: pointer; }
 .account-open:hover, .install-app:hover { color: var(--primary); border-color: var(--primary); }
 .install-app { color: var(--primary); border-color: color-mix(in srgb, var(--primary) 26%, var(--line)); background: var(--primary-soft); }
+.install-app { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.install-app svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.settings-install { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0 16px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-soft); }
+.settings-install > div { display: grid; min-width: 0; gap: 3px; }
+.settings-install strong { color: var(--text); font-size: 11px; }
+.settings-install p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .account-modal { width: min(100%, 540px); max-height: min(90vh, 820px); overflow-y: auto; }
 .account-profile { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-soft); }
 .account-avatar { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: white; background: var(--primary); font-size: 11px; font-weight: 800; }
@@ -42,7 +48,8 @@
 @media (max-width: 860px) {
   .account-open { width: 38px; min-height: 38px; padding: 0; overflow: hidden; font-size: 0; }
   .account-open::after { content: "ID"; font-size: 10px; }
-  .install-app { position: fixed; z-index: 65; right: 12px; bottom: 14px; box-shadow: var(--shadow-md); }
+  .settings-install { align-items: stretch; flex-direction: column; gap: 9px; }
+  .settings-install .install-app { width: 100%; }
 }
 @media (max-width: 560px) {
   .account-repo-fields { grid-template-columns: 1fr; gap: 0; }
