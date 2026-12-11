@@ -508,7 +508,6 @@
           <span data-i18n="header.voice">Voice AI</span>
         </button>
         <button id="accountOpen" class="account-open" type="button" data-i18n="account.open">Account</button>
-        <button id="installApp" class="install-app" type="button" data-i18n="pwa.install" hidden="">Install app</button>
         <div class="avatar" aria-label="Legal aid workspace user">MA</div>
       </div>
     </header>
@@ -670,32 +669,6 @@
                     <div class="board-section-title"><span data-i18n="board.keyObjectives">Key objectives</span><span id="objectiveCount" class="section-count">4 items</span></div>
                     <div id="overviewObjectives" class="objective-preview"></div>
                     <div class="board-bottom-note"><span class="board-note-dot"></span><span data-i18n="board.demoDisclaimer">Sample case content · replace with verified matter information</span></div>
-                    <div class="overview-assistant">
-                      <button id="overviewAssistantToggle" class="overview-assistant-toggle" type="button" aria-expanded="false" aria-controls="overviewAssistantPanel" data-i18n-aria-label="overviewAssistant.open" data-i18n-title="overviewAssistant.open" title="Open quick AI help" aria-label="Open quick AI help">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-4.7 15.6L6.5 21l3.2-1.1A8.5 8.5 0 1 0 12 3.5Z"></path><path d="M9 12h.01M12 12h.01M15 12h.01"></path></svg>
-                        <span class="overview-assistant-toggle-label" data-i18n="overviewAssistant.button">Ask AI</span>
-                      </button>
-                      <section id="overviewAssistantPanel" class="overview-assistant-panel" data-i18n-aria-label="overviewAssistant.panelLabel" aria-label="Quick AI question panel" hidden="">
-                        <div class="overview-assistant-heading">
-                          <div><strong data-i18n="overviewAssistant.title">Quick AI help</strong><small data-i18n="overviewAssistant.subtitle">Ask a general legal-information question</small></div>
-                          <button id="overviewAssistantClose" class="overview-assistant-close" type="button" data-i18n-aria-label="overviewAssistant.close" data-i18n-title="overviewAssistant.close" title="Close quick AI help" aria-label="Close quick AI help">×</button>
-                        </div>
-                        <div id="overviewAssistantMessages" class="overview-assistant-messages" aria-live="polite" aria-relevant="additions text">
-                          <p id="overviewAssistantEmpty" class="overview-assistant-empty" data-i18n="overviewAssistant.welcome">Try a prompt below, or type your own question.</p>
-                        </div>
-                        <div class="overview-assistant-suggestions" data-i18n-aria-label="overviewAssistant.suggestionsLabel" aria-label="Suggested questions">
-                          <button type="button" data-overview-prompt="overviewAssistant.promptTerm" data-i18n="overviewAssistant.suggestionTerm">Explain a legal term</button>
-                          <button type="button" data-overview-prompt="overviewAssistant.promptSteps" data-i18n="overviewAssistant.suggestionSteps">Organize next steps</button>
-                        </div>
-                        <form id="overviewAssistantForm" class="overview-assistant-form">
-                          <label class="sr-only" for="overviewAssistantInput" data-i18n="overviewAssistant.inputLabel">Ask the AI copilot</label>
-                          <textarea id="overviewAssistantInput" rows="2" maxlength="1200" placeholder="Type a general question…" data-i18n-placeholder="overviewAssistant.placeholder"></textarea>
-                          <button id="overviewAssistantSend" type="submit" data-i18n-aria-label="overviewAssistant.send" data-i18n-title="overviewAssistant.send" title="Send question" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7-3-7Zm3 7h13"></path></svg></button>
-                        </form>
-                        <div id="overviewAssistantStatus" class="overview-assistant-status" aria-live="polite"></div>
-                        <small class="overview-assistant-disclaimer" data-i18n="overviewAssistant.disclaimer">Avoid confidential details. AI replies are general information, not legal advice.</small>
-                      </section>
-                    </div>
                     <div class="frame-control-detail" aria-hidden="true"><span></span><span></span><span></span></div>
                   </div>
                 </section>
@@ -762,6 +735,32 @@
           </div>
           <div class="board-footnote"><span class="tiny-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><span data-i18n="dashboard.boardPrivacy">Example workspace · keep confidential client information out of AI prompts</span><span id="liveStatus" class="live-status" aria-live="polite"></span></div>
         </section>
+        <div class="overview-assistant">
+          <button id="overviewAssistantToggle" class="overview-assistant-toggle" type="button" aria-expanded="false" aria-controls="overviewAssistantPanel" data-i18n-aria-label="overviewAssistant.open" data-i18n-title="overviewAssistant.open" title="Open quick AI help" aria-label="Open quick AI help">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-4.7 15.6L6.5 21l3.2-1.1A8.5 8.5 0 1 0 12 3.5Z"></path><path d="M9 12h.01M12 12h.01M15 12h.01"></path></svg>
+            <span class="overview-assistant-toggle-label" data-i18n="overviewAssistant.button">Ask AI</span>
+          </button>
+          <section id="overviewAssistantPanel" class="overview-assistant-panel" data-i18n-aria-label="overviewAssistant.panelLabel" aria-label="Quick AI question panel" hidden="">
+            <div class="overview-assistant-heading">
+              <div><strong data-i18n="overviewAssistant.title">Quick AI help</strong><small data-i18n="overviewAssistant.subtitle">Ask a general legal-information question</small></div>
+              <button id="overviewAssistantClose" class="overview-assistant-close" type="button" data-i18n-aria-label="overviewAssistant.close" data-i18n-title="overviewAssistant.close" title="Close quick AI help" aria-label="Close quick AI help">×</button>
+            </div>
+            <div id="overviewAssistantMessages" class="overview-assistant-messages" aria-live="polite" aria-relevant="additions text">
+              <p id="overviewAssistantEmpty" class="overview-assistant-empty" data-i18n="overviewAssistant.welcome">Try a prompt below, or type your own question.</p>
+            </div>
+            <div class="overview-assistant-suggestions" data-i18n-aria-label="overviewAssistant.suggestionsLabel" aria-label="Suggested questions">
+              <button type="button" data-overview-prompt="overviewAssistant.promptTerm" data-i18n="overviewAssistant.suggestionTerm">Explain a legal term</button>
+              <button type="button" data-overview-prompt="overviewAssistant.promptSteps" data-i18n="overviewAssistant.suggestionSteps">Organize next steps</button>
+            </div>
+            <form id="overviewAssistantForm" class="overview-assistant-form">
+              <label class="sr-only" for="overviewAssistantInput" data-i18n="overviewAssistant.inputLabel">Ask the AI copilot</label>
+              <textarea id="overviewAssistantInput" rows="2" maxlength="1200" placeholder="Type a general question…" data-i18n-placeholder="overviewAssistant.placeholder"></textarea>
+              <button id="overviewAssistantSend" type="submit" data-i18n-aria-label="overviewAssistant.send" data-i18n-title="overviewAssistant.send" title="Send question" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7-3-7Zm3 7h13"></path></svg></button>
+            </form>
+            <div id="overviewAssistantStatus" class="overview-assistant-status" aria-live="polite"></div>
+            <small class="overview-assistant-disclaimer" data-i18n="overviewAssistant.disclaimer">Avoid confidential details. AI replies are general information, not legal advice.</small>
+          </section>
+        </div>
       </main>
 
       <div id="contextScrim" class="context-scrim" hidden=""></div>
@@ -847,6 +846,10 @@
       <section id="accountDialog" class="workspace-modal account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-describedby="accountHint">
         <div class="modal-heading"><div><span class="panel-overline" data-i18n="account.eyebrow">ACCOUNT &amp; DEPLOYMENT</span><h2 id="accountTitle" data-i18n="account.title">Workspace account &amp; GitHub publishing</h2></div><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
         <p id="accountHint" class="modal-hint" data-i18n="account.intro">Create or sign in to a local workspace profile, then connect GitHub separately to commit and publish the app.</p>
+        <section class="settings-install" aria-labelledby="installSettingsTitle">
+          <div><strong id="installSettingsTitle" data-i18n="pwa.settingsTitle">Install this app</strong><p data-i18n="pwa.settingsHelp">Add Caseboard to your device for quick access.</p></div>
+          <button id="installApp" class="install-app" type="button" data-i18n="pwa.install" hidden="">Install app</button>
+        </section>
         <section class="workspace-auth" aria-labelledby="workspaceAuthTitle">
           <div class="workspace-auth-heading"><h3 id="workspaceAuthTitle" data-i18n="account.localTitle">Workspace profile</h3><p data-i18n="account.localIntro">Optional local sign-up/sign-in for this workspace prototype. This is not a remote account and does not verify email.</p></div>
           <div class="workspace-auth-tabs" role="tablist" aria-label="Workspace account options">

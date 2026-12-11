@@ -362,7 +362,7 @@ async function sendOverviewQuestion(rawQuestion) {
   } finally {
     state.overviewBusy = false;
     if (send) send.disabled = false;
-    if (input) input.focus();
+    if (input && $('overviewAssistantPanel') && !$('overviewAssistantPanel').hidden) input.focus();
   }
 }
 function runVoiceCommand(raw) {
@@ -577,6 +577,9 @@ function bind() {
   $('overviewAssistantToggle')?.addEventListener('click', () => toggleOverviewAssistant());
   $('overviewAssistantClose')?.addEventListener('click', () => toggleOverviewAssistant(false));
   $('overviewAssistantForm')?.addEventListener('submit', (event) => { event.preventDefault(); sendOverviewQuestion(); });
+  $('overviewAssistantInput')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); sendOverviewQuestion(); }
+  });
   document.querySelectorAll('[data-overview-prompt]').forEach((button) => button.addEventListener('click', () => sendOverviewQuestion(t(button.dataset.overviewPrompt))));
   $('globalSearch')?.addEventListener('input', (event) => renderSearch(event.target.value));
   $('globalSearch')?.addEventListener('keydown', (event) => { if (event.key === 'Escape') $('searchResults').hidden = true; });
