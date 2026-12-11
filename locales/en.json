@@ -1,0 +1,11 @@
+{
+  "app": {
+    "eyebrow": "App Starter",
+    "title": "Start creating your app",
+    "subtitle": "Use this space to shape your first screen and bring your idea to life.",
+    "instructions": "Replace this starter content with your own sections, actions, and design.",
+    "cta": "Update message",
+    "message": "Make this first screen your own.",
+    "greeting": "You're ready to start building."
+  }
+}

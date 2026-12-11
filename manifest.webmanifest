@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Caseboard Legal Aid Workspace",
+  "short_name": "Caseboard",
+  "description": "A private-first legal aid workspace for organizing matters, tasks, mapping and documents.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f6",
+  "theme_color": "#f4f5f6",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
