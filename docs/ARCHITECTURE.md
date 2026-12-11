@@ -22,6 +22,10 @@ jurisd: source adapter -> normalize -> cite/cache/module -> expose curated tools
 
 No language model is in the critical path of citation verification. If a future model adapter is added, its draft must be treated as untrusted output and pass the existing citation gate before release.
 
+## Reality Engine integration boundary
+
+The supplied Reality Engine notes describe an offline deterministic statement compiler and a dashboard adapter, but the referenced project was not present in this checkout. JusticeOS therefore integrates the documented event contract without importing Android screens or trusting release-note claims. `reality_events.py` accepts the structured `reality.statement.compiled` payload, validates bounded fields and scores, drops raw/storage metadata, and marks F2/F3 signals for human review. These events represent user language and stated intention only; they do not establish eligibility, deadlines, legal strategy, or an attorney-client relationship.
+
 ## Data contracts
 
 Every ingested instrument version needs an instrument identity, jurisdiction, title, source identity, source URL, version date, status supplied by the source, content hash, and verification timestamp. Provisions are addressed by section and subsection. A source sync run is recorded for both success and failure so an empty corpus cannot be mistaken for a successful empty result.
@@ -38,6 +42,8 @@ The dashboard may initially use:
 - `POST /api/v1/legal/query`
 
 These endpoints currently expose information and retrieval state, not legal advice. A production dashboard must add authentication/authorization, request limits, audit logging, CSRF/CORS policy, upload scanning, and an explicit privacy/data-retention policy before accepting user documents.
+
+The Reality Engine bridge is a separate, local serialization seam. It must not be used to bypass source retrieval, citation verification, consent, or human review.
 
 ## Deliberate non-goals
 
