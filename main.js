@@ -1,11 +1,12 @@
 import * as Store from './js/store.js';
+import { initWorkspaceAccount } from './js/account.js';
 import { GitHubClient } from './js/github.js';
 import { initVoice } from './js/voice.js';
 
 const MODEL_ID = 'dc2db118-7888-466a-a8d1-bf9d96bab4b6';
 const t = (key, values) => window.miniappI18n?.t(key, values) ?? key;
 const $ = (id) => document.getElementById(id);
-const state = { face: 0, zoom: 1, panning: false, dragging: null, rotationTimer: null, modal: null, github: null, profile: null, pendingInstall: null, fileContents: new Map(), chat: [], mapDrag: null };
+const state = { face: 0, zoom: 1, panning: false, dragging: null, rotationTimer: null, modal: null, github: null, profile: null, pendingInstall: null, fileContents: new Map(), chat: [], overviewChat: [], overviewBusy: false, mapDrag: null };
 const faces = ['overview', 'points', 'mapping', 'documents'];
 const faceCaptions = ['Front · Overview', 'Right · Points', 'Back · Mapping', 'Left · Documents'];
 const allowedExtensions = new Set(['pdf','doc','docx','txt','md','json','csv','xlsx','pptx','zip','html','js','css','png','jpg','jpeg','svg','webp']);
@@ -282,6 +283,88 @@ async function sendChat(event) {
     toast('generated.chatError','error');
   }
 }
+function toggleOverviewAssistant(open) {
+  const panel = $('overviewAssistantPanel');
+  const button = $('overviewAssistantToggle');
+  if (!panel || !button) return;
+  const wasExpanded = !panel.hidden;
+  const expanded = typeof open === 'boolean' ? open : panel.hidden;
+  panel.hidden = !expanded;
+  button.setAttribute('aria-expanded', String(expanded));
+  if (expanded) $('overviewAssistantInput')?.focus();
+  else if (wasExpanded) button.focus();
+}
+function appendOverviewBubble(text, user = false) {
+  const host = $('overviewAssistantMessages');
+  if (!host) return;
+  $('overviewAssistantEmpty')?.remove();
+  const bubble = el('div', `overview-assistant-bubble${user ? ' is-user' : ''}`, text);
+  host.append(bubble);
+  host.scrollTop = host.scrollHeight;
+  return bubble;
+}
+function addOverviewAnswerOptions(bubble, answer) {
+  if (!bubble) return;
+  const options = el('div', 'overview-assistant-options');
+  const option = (key, action) => {
+    const button = el('button', '', t(key));
+    button.type = 'button';
+    button.addEventListener('click', action);
+    options.append(button);
+  };
+  option('overviewAssistant.copy', async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(answer);
+      $('overviewAssistantStatus').textContent = t('overviewAssistant.copied');
+    } catch (error) {
+      $('overviewAssistantStatus').textContent = t('overviewAssistant.copyFailed');
+    }
+  });
+  option('overviewAssistant.followup', () => sendOverviewQuestion(t('overviewAssistant.followupPrompt')));
+  option('overviewAssistant.advocateQuestions', () => sendOverviewQuestion(t('overviewAssistant.advocatePrompt')));
+  option('overviewAssistant.continue', () => { toggleOverviewAssistant(false); openContext('assistant'); });
+  bubble.append(options);
+  $('overviewAssistantMessages').scrollTop = $('overviewAssistantMessages').scrollHeight;
+}
+async function sendOverviewQuestion(rawQuestion) {
+  const input = $('overviewAssistantInput');
+  const status = $('overviewAssistantStatus');
+  const send = $('overviewAssistantSend');
+  const question = String(rawQuestion ?? input?.value ?? '').trim();
+  if (!question || state.overviewBusy) return;
+  state.overviewBusy = true;
+  if (input) input.value = '';
+  appendOverviewBubble(question, true);
+  state.overviewChat.push({ role: 'user', content: question });
+  state.overviewChat = state.overviewChat.slice(-8);
+  if (status) status.textContent = t('overviewAssistant.thinking');
+  if (send) send.disabled = true;
+  try {
+    if (!window.miniappsAI?.callModel) throw new Error('assistant unavailable');
+    const result = await window.miniappsAI.callModel({
+      modelId: MODEL_ID,
+      messages: [
+        { role: 'system', content: 'You are a careful legal-aid information assistant. Give general legal information, explain concepts plainly, ask which jurisdiction applies when needed, and never present yourself as a lawyer or give definitive case-specific advice. Encourage contacting a qualified legal aid advocate for deadlines or legal strategy. Do not request names, addresses, or confidential client details. Do not assume that the user provided case facts; this quick prompt is not given matter data.' },
+        ...state.overviewChat,
+      ],
+      timeoutMs: 45000,
+    });
+    const answer = window.miniappsAI.extractText(result).trim() || t('generated.emptyAnswer');
+    state.overviewChat.push({ role: 'assistant', content: answer });
+    state.overviewChat = state.overviewChat.slice(-8);
+    const bubble = appendOverviewBubble(answer);
+    addOverviewAnswerOptions(bubble, answer);
+    if (status) status.textContent = '';
+  } catch (error) {
+    state.overviewChat.pop();
+    if (status) status.textContent = t('overviewAssistant.error');
+  } finally {
+    state.overviewBusy = false;
+    if (send) send.disabled = false;
+    if (input) input.focus();
+  }
+}
 function runVoiceCommand(raw) {
   const command = raw.toLowerCase();
   if (command.includes('mapping') || command.includes('map')) setFace('mapping');
@@ -452,10 +535,12 @@ function initPwa() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && window.top === window) {
     navigator.serviceWorker.register(new URL('service-worker.js', document.baseURI)).catch(() => {});
   }
+  const alreadyInstalled = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (!alreadyInstalled && location.protocol.startsWith('http') && window.top === window) $('installApp').hidden = false;
   window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); state.pendingInstall = event; $('installApp').hidden = false; });
   window.addEventListener('appinstalled', () => { $('installApp').hidden = true; state.pendingInstall = null; });
   $('installApp')?.addEventListener('click', async () => {
-    if (!state.pendingInstall) { toast('generated.installUnavailable'); return; }
+    if (!state.pendingInstall) { toast('generated.installHelp'); return; }
     try { await state.pendingInstall.prompt(); await state.pendingInstall.userChoice; state.pendingInstall = null; $('installApp').hidden = true; }
     catch (error) { toast('generated.installUnavailable'); }
   });
@@ -489,6 +574,10 @@ function bind() {
   }));
   $('voiceOpen')?.addEventListener('click', () => toggleVoiceDrawer(true)); $('voiceClose')?.addEventListener('click', () => toggleVoiceDrawer(false)); $('voiceScrim')?.addEventListener('click', () => toggleVoiceDrawer(false));
   $('assistantForm')?.addEventListener('submit', sendChat);
+  $('overviewAssistantToggle')?.addEventListener('click', () => toggleOverviewAssistant());
+  $('overviewAssistantClose')?.addEventListener('click', () => toggleOverviewAssistant(false));
+  $('overviewAssistantForm')?.addEventListener('submit', (event) => { event.preventDefault(); sendOverviewQuestion(); });
+  document.querySelectorAll('[data-overview-prompt]').forEach((button) => button.addEventListener('click', () => sendOverviewQuestion(t(button.dataset.overviewPrompt))));
   $('globalSearch')?.addEventListener('input', (event) => renderSearch(event.target.value));
   $('globalSearch')?.addEventListener('keydown', (event) => { if (event.key === 'Escape') $('searchResults').hidden = true; });
   $('menuSearch')?.addEventListener('input', (event) => {
@@ -497,7 +586,7 @@ function bind() {
   });
   document.addEventListener('keydown', (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); $('globalSearch')?.focus(); }
-    if (event.key === 'Escape') { closeModal(); closeAccount(); closeSidebar(); toggleVoiceDrawer(false); }
+    if (event.key === 'Escape') { closeModal(); closeAccount(); closeSidebar(); toggleVoiceDrawer(false); toggleOverviewAssistant(false); }
   });
   $('rotateLeft')?.addEventListener('click', () => setFace(state.face - 1)); $('rotateRight')?.addEventListener('click', () => setFace(state.face + 1));
   $('rotateStep')?.addEventListener('click', () => setFace(state.face + 1)); $('boardHome')?.addEventListener('click', () => setFace('overview'));
@@ -553,6 +642,7 @@ async function init() {
   try {
     await Store.initStore();
     await restoreSmallFiles();
+    initWorkspaceAccount();
     Store.subscribe(render);
     bind(); voice = initVoice({ runCommand: runVoiceCommand, getSummary: () => { const item = active(); return item ? `${item.title}. ${item.summary || ''}. ${item.tasks.length} objectives. ${item.files.length} documents.` : t('generated.emptyCases'); } });
     const settings = Store.getSettings();

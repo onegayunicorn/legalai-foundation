@@ -2,11 +2,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f5f6">
-  <title data-i18n="app.documentTitle">app.documentTitle</title>
+  <title data-i18n="app.documentTitle">Caseboard | Legal aid workspace</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="account.css">
   
 <script>
 (function() {
@@ -472,30 +473,30 @@
   <div id="appShell" class="app-shell" data-theme="light">
     <header class="topbar">
       <div class="brand-lockup">
-        <button id="menuToggle" class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" data-i18n-aria-label="nav.toggleMenu" title="Open navigation" aria-label="nav.toggleMenu">
+        <button id="menuToggle" class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" data-i18n-aria-label="nav.toggleMenu" title="Open navigation" aria-label="Toggle navigation">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg>
         </button>
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32"><path d="M16 5v19M9 9h14M8 9l-4 7h8L8 9Zm16 0-4 7h8l-4-7ZM10 25h12M12 29h8"></path></svg>
         </div>
         <div class="brand-copy">
-          <span class="brand-name" data-i18n="app.name">app.name</span>
-          <span class="brand-subtitle" data-i18n="app.brandTag">app.brandTag</span>
+          <span class="brand-name" data-i18n="app.name">Caseboard</span>
+          <span class="brand-subtitle" data-i18n="app.brandTag">Legal aid workspace</span>
         </div>
       </div>
 
       <div class="topbar-search-wrap">
         <label class="search-field" for="globalSearch">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m16 16 4.2 4.2"></path></svg>
-          <input id="globalSearch" type="search" autocomplete="off" placeholder="header.searchPlaceholder" data-i18n-placeholder="header.searchPlaceholder" data-i18n-aria-label="header.searchLabel" aria-label="header.searchLabel">
+          <input id="globalSearch" type="search" autocomplete="off" placeholder="Search matters, tasks, and files" data-i18n-placeholder="header.searchPlaceholder" data-i18n-aria-label="header.searchLabel" aria-label="Search matters, tasks, and files">
           <kbd>⌘ K</kbd>
         </label>
         <div id="searchResults" class="search-results" role="listbox" hidden=""></div>
       </div>
 
       <div class="topbar-actions">
-        <span class="workspace-pill"><span class="status-dot"></span><span data-i18n="header.demoWorkspace">header.demoWorkspace</span></span>
-        <button id="contextToggle" class="icon-button context-toggle" type="button" aria-expanded="false" aria-controls="insightPanel" data-i18n-aria-label="header.toggleContext" title="Open case details" aria-label="header.toggleContext">
+        <span class="workspace-pill"><span class="status-dot"></span><span data-i18n="header.demoWorkspace">Demo workspace</span></span>
+        <button id="contextToggle" class="icon-button context-toggle" type="button" aria-expanded="false" aria-controls="insightPanel" data-i18n-aria-label="header.toggleContext" title="Open case details" aria-label="Open case details">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM9 5.5v13M12.5 9h4M12.5 12h4M12.5 15h2.5"></path></svg>
         </button>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="Change appearance">
@@ -504,10 +505,10 @@
         </button>
         <button id="voiceOpen" class="voice-open" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"></path></svg>
-          <span data-i18n="header.voice">header.voice</span>
+          <span data-i18n="header.voice">Voice AI</span>
         </button>
-        <button id="accountOpen" class="account-open" type="button" data-i18n="account.open">account.open</button>
-        <button id="installApp" class="install-app" type="button" data-i18n="pwa.install" hidden="">pwa.install</button>
+        <button id="accountOpen" class="account-open" type="button" data-i18n="account.open">Account</button>
+        <button id="installApp" class="install-app" type="button" data-i18n="pwa.install" hidden="">Install app</button>
         <div class="avatar" aria-label="Legal aid workspace user">MA</div>
       </div>
     </header>
@@ -516,82 +517,82 @@
       <div id="sidebarScrim" class="sidebar-scrim" hidden=""></div>
       <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
         <div class="sidebar-topline">
-          <span class="sidebar-caption" data-i18n="nav.workspace">nav.workspace</span>
+          <span class="sidebar-caption" data-i18n="nav.workspace">Workspace</span>
           <button id="collapseSidebar" class="icon-button sidebar-collapse" type="button" aria-label="Collapse navigation" title="Collapse navigation">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"></path></svg>
           </button>
         </div>
         <label class="menu-search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m16 16 4.2 4.2"></path></svg>
-          <input id="menuSearch" type="search" placeholder="nav.searchPlaceholder" data-i18n-placeholder="nav.searchPlaceholder" data-i18n-aria-label="nav.searchLabel" aria-label="nav.searchLabel">
+          <input id="menuSearch" type="search" placeholder="Find a section" data-i18n-placeholder="nav.searchPlaceholder" data-i18n-aria-label="nav.searchLabel" aria-label="Find a section">
         </label>
         <nav class="primary-nav" aria-label="Main navigation">
           <button class="nav-item is-active" type="button" data-nav="overview" title="Overview">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="4" rx="1.5"></rect><rect x="13" y="10" width="7" height="10" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect></svg>
-            <span data-i18n="nav.overview">nav.overview</span>
+            <span data-i18n="nav.overview">Overview</span>
           </button>
           <button class="nav-item" type="button" data-action="matters" title="My matters">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h6l2 2h8v9H4zM4 7.5V5h6l2 2.5"></path></svg>
-            <span data-i18n="nav.matters">nav.matters</span>
+            <span data-i18n="nav.matters">My matters</span>
           </button>
           <button class="nav-item nav-create" type="button" data-action="new-case" title="Create a case">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v8M8 12h8"></path></svg>
-            <span data-i18n="nav.newCase">nav.newCase</span>
+            <span data-i18n="nav.newCase">Create case</span>
           </button>
           <div class="nav-divider"></div>
-          <span class="nav-group-label" data-i18n="nav.caseTools">nav.caseTools</span>
+          <span class="nav-group-label" data-i18n="nav.caseTools">Case tools</span>
           <button class="nav-item" type="button" data-face="points" title="Objectives and points">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg>
-            <span data-i18n="nav.objectives">nav.objectives</span>
+            <span data-i18n="nav.objectives">Objectives &amp; points</span>
           </button>
           <button class="nav-item" type="button" data-face="mapping" title="Case mapping">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"></circle><circle cx="5" cy="6" r="1.6"></circle><circle cx="19" cy="6" r="1.6"></circle><circle cx="5" cy="18" r="1.6"></circle><circle cx="19" cy="18" r="1.6"></circle><path d="m10.3 10.3-4-3M13.7 10.3l4-3M10.3 13.7l-4 3M13.7 13.7l4 3"></path></svg>
-            <span data-i18n="nav.mapping">nav.mapping</span>
+            <span data-i18n="nav.mapping">Case mapping</span>
           </button>
           <button class="nav-item" type="button" data-face="documents" title="Documents">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l5 5V20H7zM14 3.5V9h5M10 13h6M10 16h6"></path></svg>
-            <span data-i18n="nav.documents">nav.documents</span>
+            <span data-i18n="nav.documents">Documents</span>
           </button>
           <button class="nav-item" type="button" data-action="archive" title="Archive manager">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM3 4h18v3H3zM10 11h4"></path></svg>
-            <span data-i18n="nav.archives">nav.archives</span>
+            <span data-i18n="nav.archives">Archives &amp; exports</span>
           </button>
           <button class="nav-item" type="button" data-action="github" title="GitHub and publishing">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.2-4-2-5-2.5M14 21v-3.1a2.7 2.7 0 0 0-.8-2.1c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.2-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.2a11.5 11.5 0 0 0-6.1 0C5.5 3.1 4.5 3.4 4.5 3.4a4.3 4.3 0 0 0-.1 3.2 4.7 4.7 0 0 0-1.2 3.2c0 4.7 2.8 5.7 5.5 6a2.7 2.7 0 0 0-.8 2.1V21"></path></svg>
-            <span data-i18n="nav.github">nav.github</span>
+            <span data-i18n="nav.github">GitHub &amp; publish</span>
           </button>
           <button class="nav-item" type="button" data-action="assistant" title="Open AI copilot">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-4.7 15.6L6.5 21l3.2-1.1A8.5 8.5 0 1 0 12 3.5Z"></path><path d="M9 12h.01M12 12h.01M15 12h.01"></path></svg>
-            <span data-i18n="nav.aiAssistant">nav.aiAssistant</span>
+            <span data-i18n="nav.aiAssistant">AI copilot</span>
           </button>
           <button class="nav-item" type="button" data-action="voice" title="Open voice assistant">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"></path></svg>
-            <span data-i18n="nav.voiceAssistant">nav.voiceAssistant</span>
+            <span data-i18n="nav.voiceAssistant">Voice assistant</span>
           </button>
           <div class="nav-divider"></div>
-          <span class="nav-group-label" data-i18n="nav.recentMatters">nav.recentMatters</span>
+          <span class="nav-group-label" data-i18n="nav.recentMatters">Recent matters</span>
           <div id="recentMatters" class="recent-matters"></div>
-          <div id="recentEmpty" class="recent-empty" data-i18n="nav.noMatters" hidden="">nav.noMatters</div>
+          <div id="recentEmpty" class="recent-empty" data-i18n="nav.noMatters" hidden="">No matters yet</div>
         </nav>
         <div class="sidebar-footer">
           <button class="nav-item" type="button" data-action="help" title="Help and support">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.4 2.4 0 1 1 4.3 1.5c-1.1 1.1-2 1.4-2 3M12 17.5h.01"></path></svg>
-            <span data-i18n="nav.help">nav.help</span>
+            <span data-i18n="nav.help">Help &amp; support</span>
           </button>
-          <div class="privacy-mini"><span class="privacy-dot"></span><span data-i18n="nav.localStorage">nav.localStorage</span></div>
+          <div class="privacy-mini"><span class="privacy-dot"></span><span data-i18n="nav.localStorage">Saved in this workspace</span></div>
         </div>
       </aside>
 
       <main id="mainContent" class="main-content">
         <section class="page-heading">
           <div>
-            <p class="eyebrow" data-i18n="dashboard.eyebrow">dashboard.eyebrow</p>
-            <h1 data-i18n="dashboard.title">dashboard.title</h1>
-            <p class="page-subtitle" data-i18n="dashboard.subtitle">dashboard.subtitle</p>
+            <p class="eyebrow" data-i18n="dashboard.eyebrow">LEGAL AID · CASE WORKSPACE</p>
+            <h1 data-i18n="dashboard.title">One clear view of every case.</h1>
+            <p class="page-subtitle" data-i18n="dashboard.subtitle">Bring the facts, next steps, and documents together on one working surface.</p>
           </div>
           <button id="createCaseButton" class="primary-button" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            <span data-i18n="dashboard.newCase">dashboard.newCase</span>
+            <span data-i18n="dashboard.newCase">New case</span>
           </button>
         </section>
 
@@ -610,10 +611,10 @@
         <section class="board-panel" aria-label="Interactive legal aid caseboard">
           <div class="board-topline">
             <div class="face-tabs" role="tablist" aria-label="Whiteboard faces">
-              <button class="face-tab is-selected" type="button" role="tab" aria-selected="true" data-face="overview"><span class="tab-mark"></span><span data-i18n="face.overview">face.overview</span></button>
-              <button class="face-tab" type="button" role="tab" aria-selected="false" data-face="points"><span class="tab-mark"></span><span data-i18n="face.points">face.points</span></button>
-              <button class="face-tab" type="button" role="tab" aria-selected="false" data-face="mapping"><span class="tab-mark"></span><span data-i18n="face.mapping">face.mapping</span></button>
-              <button class="face-tab" type="button" role="tab" aria-selected="false" data-face="documents"><span class="tab-mark"></span><span data-i18n="face.documents">face.documents</span></button>
+              <button class="face-tab is-selected" type="button" role="tab" aria-selected="true" data-face="overview"><span class="tab-mark"></span><span data-i18n="face.overview">Overview</span></button>
+              <button class="face-tab" type="button" role="tab" aria-selected="false" data-face="points"><span class="tab-mark"></span><span data-i18n="face.points">Points</span></button>
+              <button class="face-tab" type="button" role="tab" aria-selected="false" data-face="mapping"><span class="tab-mark"></span><span data-i18n="face.mapping">Mapping</span></button>
+              <button class="face-tab" type="button" role="tab" aria-selected="false" data-face="documents"><span class="tab-mark"></span><span data-i18n="face.documents">Documents</span></button>
             </div>
             <div class="top-board-actions">
               <button id="rotateLeft" class="board-icon-button" type="button" aria-label="Rotate board left" title="Rotate left">
@@ -629,29 +630,29 @@
           </div>
 
           <div id="themePopover" class="theme-popover" hidden="">
-            <div class="theme-popover-heading"><strong data-i18n="theme.panelTitle">theme.panelTitle</strong><button id="themePopoverClose" class="text-close" type="button" data-i18n="common.close">common.close</button></div>
+            <div class="theme-popover-heading"><strong data-i18n="theme.panelTitle">Board appearance</strong><button id="themePopoverClose" class="text-close" type="button" data-i18n="common.close">Close</button></div>
             <div class="theme-options" role="group" aria-label="Choose board theme">
-              <button class="theme-option is-chosen" type="button" data-theme-choice="light"><span class="theme-swatch swatch-light"></span><span data-i18n="theme.light">theme.light</span></button>
-              <button class="theme-option" type="button" data-theme-choice="dark"><span class="theme-swatch swatch-dark"></span><span data-i18n="theme.dark">theme.dark</span></button>
-              <button class="theme-option" type="button" data-theme-choice="blueprint"><span class="theme-swatch swatch-blueprint"></span><span data-i18n="theme.blueprint">theme.blueprint</span></button>
-              <button class="theme-option" type="button" data-theme-choice="custom"><span class="theme-swatch swatch-custom"></span><span data-i18n="theme.custom">theme.custom</span></button>
+              <button class="theme-option is-chosen" type="button" data-theme-choice="light"><span class="theme-swatch swatch-light"></span><span data-i18n="theme.light">Light</span></button>
+              <button class="theme-option" type="button" data-theme-choice="dark"><span class="theme-swatch swatch-dark"></span><span data-i18n="theme.dark">Dark</span></button>
+              <button class="theme-option" type="button" data-theme-choice="blueprint"><span class="theme-swatch swatch-blueprint"></span><span data-i18n="theme.blueprint">Blueprint</span></button>
+              <button class="theme-option" type="button" data-theme-choice="custom"><span class="theme-swatch swatch-custom"></span><span data-i18n="theme.custom">Custom</span></button>
             </div>
             <div id="customColors" class="custom-colors" hidden="">
-              <label><span data-i18n="theme.surface">theme.surface</span><input id="surfaceColor" type="color" value="#ffffff" aria-label="Choose board surface colour"></label>
-              <label><span data-i18n="theme.frame">theme.frame</span><input id="frameColor" type="color" value="#c8cdd1" aria-label="Choose board frame colour"></label>
-              <label><span data-i18n="theme.text">theme.text</span><input id="textColor" type="color" value="#252a30" aria-label="Choose board text colour"></label>
-              <label><span data-i18n="theme.connections">theme.connections</span><input id="lineColor" type="color" value="#2878d0" aria-label="Choose mapping line colour"></label>
+              <label><span data-i18n="theme.surface">Board surface</span><input id="surfaceColor" type="color" value="#ffffff" aria-label="Choose board surface colour"></label>
+              <label><span data-i18n="theme.frame">Frame colour</span><input id="frameColor" type="color" value="#c8cdd1" aria-label="Choose board frame colour"></label>
+              <label><span data-i18n="theme.text">Text colour</span><input id="textColor" type="color" value="#252a30" aria-label="Choose board text colour"></label>
+              <label><span data-i18n="theme.connections">Connection lines</span><input id="lineColor" type="color" value="#2878d0" aria-label="Choose mapping line colour"></label>
             </div>
-            <button id="resetTheme" class="reset-theme" type="button" data-i18n="theme.reset">theme.reset</button>
+            <button id="resetTheme" class="reset-theme" type="button" data-i18n="theme.reset">Reset appearance</button>
           </div>
 
-          <div id="boardStage" class="board-stage" tabindex="0" role="region" aria-label="board.stageLabel" data-i18n-aria-label="board.stageLabel">
+          <div id="boardStage" class="board-stage" tabindex="0" role="region" aria-label="Interactive rotating caseboard. Drag to turn, use the controls to change faces." data-i18n-aria-label="board.stageLabel">
             <div id="boardRig" class="board-rig">
               <div id="boardRotator" class="board-rotator">
                 <section id="faceOverview" class="board-face face-front" data-face-panel="overview" aria-label="Matter overview">
                   <div class="board-face-surface">
                     <div class="face-heading-row">
-                      <div><span class="board-kicker" data-i18n="board.matterOverview">board.matterOverview</span><span id="boardCaseBadge" class="board-case-badge">LA-2026-014</span></div>
+                      <div><span class="board-kicker" data-i18n="board.matterOverview">MATTER OVERVIEW</span><span id="boardCaseBadge" class="board-case-badge">LA-2026-014</span></div>
                       <span class="board-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v15M6 6h12M6 6l-3 6h6L6 6Zm12 0-3 6h6l-3-6ZM8 21h8M10 18h4"></path></svg></span>
                     </div>
                     <div class="board-main-copy">
@@ -660,92 +661,118 @@
                     </div>
                     <div class="overview-metrics">
                       <div class="progress-card">
-                        <div class="metric-label-row"><span data-i18n="board.caseReadiness">board.caseReadiness</span><strong id="progressValue">40%</strong></div>
+                        <div class="metric-label-row"><span data-i18n="board.caseReadiness">Case readiness</span><strong id="progressValue">40%</strong></div>
                         <div class="progress-track"><span id="progressBar" style="width:40%"></span></div>
-                        <small data-i18n="board.readinessNote">board.readinessNote</small>
+                        <small data-i18n="board.readinessNote">Based on tracked preparation steps</small>
                       </div>
-                      <div class="next-date-card"><span class="metric-label" data-i18n="board.nextDate">board.nextDate</span><strong id="boardNextDate">Dec 18, 2026</strong><small data-i18n="board.confirmDate">board.confirmDate</small></div>
+                      <div class="next-date-card"><span class="metric-label" data-i18n="board.nextDate">NEXT IMPORTANT DATE</span><strong id="boardNextDate">Dec 18, 2026</strong><small data-i18n="board.confirmDate">Confirm all dates with a qualified advocate</small></div>
                     </div>
-                    <div class="board-section-title"><span data-i18n="board.keyObjectives">board.keyObjectives</span><span id="objectiveCount" class="section-count">4 items</span></div>
+                    <div class="board-section-title"><span data-i18n="board.keyObjectives">Key objectives</span><span id="objectiveCount" class="section-count">4 items</span></div>
                     <div id="overviewObjectives" class="objective-preview"></div>
-                    <div class="board-bottom-note"><span class="board-note-dot"></span><span data-i18n="board.demoDisclaimer">board.demoDisclaimer</span></div>
+                    <div class="board-bottom-note"><span class="board-note-dot"></span><span data-i18n="board.demoDisclaimer">Sample case content · replace with verified matter information</span></div>
+                    <div class="overview-assistant">
+                      <button id="overviewAssistantToggle" class="overview-assistant-toggle" type="button" aria-expanded="false" aria-controls="overviewAssistantPanel" data-i18n-aria-label="overviewAssistant.open" data-i18n-title="overviewAssistant.open" title="Open quick AI help" aria-label="Open quick AI help">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-4.7 15.6L6.5 21l3.2-1.1A8.5 8.5 0 1 0 12 3.5Z"></path><path d="M9 12h.01M12 12h.01M15 12h.01"></path></svg>
+                        <span class="overview-assistant-toggle-label" data-i18n="overviewAssistant.button">Ask AI</span>
+                      </button>
+                      <section id="overviewAssistantPanel" class="overview-assistant-panel" data-i18n-aria-label="overviewAssistant.panelLabel" aria-label="Quick AI question panel" hidden="">
+                        <div class="overview-assistant-heading">
+                          <div><strong data-i18n="overviewAssistant.title">Quick AI help</strong><small data-i18n="overviewAssistant.subtitle">Ask a general legal-information question</small></div>
+                          <button id="overviewAssistantClose" class="overview-assistant-close" type="button" data-i18n-aria-label="overviewAssistant.close" data-i18n-title="overviewAssistant.close" title="Close quick AI help" aria-label="Close quick AI help">×</button>
+                        </div>
+                        <div id="overviewAssistantMessages" class="overview-assistant-messages" aria-live="polite" aria-relevant="additions text">
+                          <p id="overviewAssistantEmpty" class="overview-assistant-empty" data-i18n="overviewAssistant.welcome">Try a prompt below, or type your own question.</p>
+                        </div>
+                        <div class="overview-assistant-suggestions" data-i18n-aria-label="overviewAssistant.suggestionsLabel" aria-label="Suggested questions">
+                          <button type="button" data-overview-prompt="overviewAssistant.promptTerm" data-i18n="overviewAssistant.suggestionTerm">Explain a legal term</button>
+                          <button type="button" data-overview-prompt="overviewAssistant.promptSteps" data-i18n="overviewAssistant.suggestionSteps">Organize next steps</button>
+                        </div>
+                        <form id="overviewAssistantForm" class="overview-assistant-form">
+                          <label class="sr-only" for="overviewAssistantInput" data-i18n="overviewAssistant.inputLabel">Ask the AI copilot</label>
+                          <textarea id="overviewAssistantInput" rows="2" maxlength="1200" placeholder="Type a general question…" data-i18n-placeholder="overviewAssistant.placeholder"></textarea>
+                          <button id="overviewAssistantSend" type="submit" data-i18n-aria-label="overviewAssistant.send" data-i18n-title="overviewAssistant.send" title="Send question" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7-3-7Zm3 7h13"></path></svg></button>
+                        </form>
+                        <div id="overviewAssistantStatus" class="overview-assistant-status" aria-live="polite"></div>
+                        <small class="overview-assistant-disclaimer" data-i18n="overviewAssistant.disclaimer">Avoid confidential details. AI replies are general information, not legal advice.</small>
+                      </section>
+                    </div>
                     <div class="frame-control-detail" aria-hidden="true"><span></span><span></span><span></span></div>
                   </div>
                 </section>
 
                 <section id="facePoints" class="board-face face-right" data-face-panel="points" aria-label="Case objectives and points" aria-hidden="true">
                   <div class="board-face-surface">
-                    <div class="face-heading-row"><div><span class="board-kicker" data-i18n="board.casePoints">board.casePoints</span><h2 data-i18n="board.pointsTitle">board.pointsTitle</h2></div><button id="addTaskButton" class="face-add-button" type="button" aria-label="Add objective"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-i18n="board.addPoint">board.addPoint</span></button></div>
-                    <p class="face-intro" data-i18n="board.pointsIntro">board.pointsIntro</p>
+                    <div class="face-heading-row"><div><span class="board-kicker" data-i18n="board.casePoints">CASE POINTS</span><h2 data-i18n="board.pointsTitle">Objectives &amp; next steps</h2></div><button id="addTaskButton" class="face-add-button" type="button" aria-label="Add objective"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-i18n="board.addPoint">Add point</span></button></div>
+                    <p class="face-intro" data-i18n="board.pointsIntro">Keep each action small, clear, and connected to the matter.</p>
                     <div id="taskList" class="task-list"></div>
-                    <div class="board-bottom-note"><span class="board-note-dot"></span><span data-i18n="board.taskHint">board.taskHint</span></div>
+                    <div class="board-bottom-note"><span class="board-note-dot"></span><span data-i18n="board.taskHint">Select a point to see its details at right</span></div>
                     <div class="frame-control-detail" aria-hidden="true"><span></span><span></span><span></span></div>
                   </div>
                 </section>
 
                 <section id="faceMapping" class="board-face face-back" data-face-panel="mapping" aria-label="Matter relationship map" aria-hidden="true">
                   <div class="board-face-surface">
-                    <div class="face-heading-row"><div><span class="board-kicker" data-i18n="board.mapKicker">board.mapKicker</span><h2 data-i18n="board.mapTitle">board.mapTitle</h2></div><span class="map-help-tag" data-i18n="board.dragNodes">board.dragNodes</span></div>
-                    <p class="face-intro" data-i18n="board.mapIntro">board.mapIntro</p>
+                    <div class="face-heading-row"><div><span class="board-kicker" data-i18n="board.mapKicker">RELATIONSHIP MAP</span><h2 data-i18n="board.mapTitle">How the facts connect</h2></div><span class="map-help-tag" data-i18n="board.dragNodes">Drag nodes to arrange</span></div>
+                    <p class="face-intro" data-i18n="board.mapIntro">Select a node for context. Lines show working links, not legal conclusions.</p>
                     <div id="mapCanvas" class="map-canvas" aria-label="Interactive case relationship map">
                       <svg id="mapLines" class="map-lines" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true"></svg>
                       <div id="mapNodes" class="map-nodes"></div>
                     </div>
-                    <div class="map-legend"><span><i class="legend-dot legend-case"></i><span data-i18n="board.mapMatter">board.mapMatter</span></span><span><i class="legend-dot legend-task"></i><span data-i18n="board.mapAction">board.mapAction</span></span><span><i class="legend-dot legend-file"></i><span data-i18n="board.mapFile">board.mapFile</span></span></div>
+                    <div class="map-legend"><span><i class="legend-dot legend-case"></i><span data-i18n="board.mapMatter">Matter</span></span><span><i class="legend-dot legend-task"></i><span data-i18n="board.mapAction">Action</span></span><span><i class="legend-dot legend-file"></i><span data-i18n="board.mapFile">Document</span></span></div>
                     <div class="frame-control-detail" aria-hidden="true"><span></span><span></span><span></span></div>
                   </div>
                 </section>
 
                 <section id="faceDocuments" class="board-face face-left" data-face-panel="documents" aria-label="Matter documents" aria-hidden="true">
                   <div class="board-face-surface">
-                    <div class="face-heading-row"><div><span class="board-kicker" data-i18n="board.documentsKicker">board.documentsKicker</span><h2 data-i18n="board.documentsTitle">board.documentsTitle</h2></div><button id="exportProjectButton" class="face-add-button secondary-add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14"></path></svg><span data-i18n="board.export">board.export</span></button></div>
+                    <div class="face-heading-row"><div><span class="board-kicker" data-i18n="board.documentsKicker">MATTER LIBRARY</span><h2 data-i18n="board.documentsTitle">Documents &amp; archives</h2></div><button id="exportProjectButton" class="face-add-button secondary-add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14"></path></svg><span data-i18n="board.export">Export</span></button></div>
                     <div id="dropZone" class="drop-zone">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5h14v-5"></path></svg>
-                      <div><strong data-i18n="files.dropTitle">files.dropTitle</strong><small data-i18n="files.dropHelp">files.dropHelp</small></div>
-                      <button id="browseFilesButton" class="browse-button" type="button" data-i18n="files.browse">files.browse</button>
+                      <div><strong data-i18n="files.dropTitle">Drop files here or browse</strong><small data-i18n="files.dropHelp">PDF, DOCX, TXT, images, spreadsheets, ZIP · up to 50 MB</small></div>
+                      <button id="browseFilesButton" class="browse-button" type="button" data-i18n="files.browse">Browse files</button>
                     </div>
-                    <div class="file-list-heading"><span data-i18n="files.recentFiles">files.recentFiles</span><span id="fileCount" class="section-count">0 files</span></div>
+                    <div class="file-list-heading"><span data-i18n="files.recentFiles">Recent files</span><span id="fileCount" class="section-count">0 files</span></div>
                     <div id="fileList" class="file-list"></div>
-                    <div class="board-bottom-note"><span class="board-note-dot"></span><span data-i18n="files.filePrivacy">files.filePrivacy</span></div>
+                    <div class="board-bottom-note"><span class="board-note-dot"></span><span data-i18n="files.filePrivacy">Choose a file summary only when you want it sent to AI</span></div>
                     <div class="frame-control-detail" aria-hidden="true"><span></span><span></span><span></span></div>
                   </div>
                 </section>
               </div>
             </div>
-            <div class="stage-caption"><span class="stage-caption-dot"></span><span id="faceCaption">Front · Overview</span><span class="caption-separator"></span><span data-i18n="board.dragHint">board.dragHint</span></div>
+            <div class="stage-caption"><span class="stage-caption-dot"></span><span id="faceCaption">Front · Overview</span><span class="caption-separator"></span><span data-i18n="board.dragHint">Drag to rotate</span></div>
             <div class="stage-corner stage-corner-left" aria-hidden="true"></div>
             <div class="stage-corner stage-corner-right" aria-hidden="true"></div>
           </div>
 
           <div class="board-controls">
             <div class="board-control-group control-rotation">
-              <button id="boardHome" class="control-button" type="button" aria-label="Return to overview" title="Return to overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6.5 10v9h11v-9M10 19v-5h4v5"></path></svg><span data-i18n="controls.home">controls.home</span></button>
-              <button id="rotateStep" class="control-button" type="button" aria-label="Rotate board by one face" title="Rotate by 90 degrees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7a8 8 0 0 0-13-1L4 8M4 4v4h4M5 17a8 8 0 0 0 13 1l2-2M20 20v-4h-4"></path></svg><span data-i18n="controls.turn">controls.turn</span></button>
-              <button id="panToggle" class="control-button" type="button" aria-pressed="false" aria-label="Toggle board pan mode" title="Pan around board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18m-5-5 5 5-5 5M7 7l-4 5 4 5"></path></svg><span data-i18n="controls.pan">controls.pan</span></button>
-              <button id="gridToggle" class="control-button is-on" type="button" aria-pressed="true" aria-label="Toggle board grid" title="Toggle grid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"></rect><path d="M4 10.5h16M4 16h16M10.5 4v16M16 4v16"></path></svg><span data-i18n="controls.grid">controls.grid</span></button>
+              <button id="boardHome" class="control-button" type="button" aria-label="Return to overview" title="Return to overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6.5 10v9h11v-9M10 19v-5h4v5"></path></svg><span data-i18n="controls.home">Front</span></button>
+              <button id="rotateStep" class="control-button" type="button" aria-label="Rotate board by one face" title="Rotate by 90 degrees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7a8 8 0 0 0-13-1L4 8M4 4v4h4M5 17a8 8 0 0 0 13 1l2-2M20 20v-4h-4"></path></svg><span data-i18n="controls.turn">Turn 90°</span></button>
+              <button id="panToggle" class="control-button" type="button" aria-pressed="false" aria-label="Toggle board pan mode" title="Pan around board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18m-5-5 5 5-5 5M7 7l-4 5 4 5"></path></svg><span data-i18n="controls.pan">Pan</span></button>
+              <button id="gridToggle" class="control-button is-on" type="button" aria-pressed="true" aria-label="Toggle board grid" title="Toggle grid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"></rect><path d="M4 10.5h16M4 16h16M10.5 4v16M16 4v16"></path></svg><span data-i18n="controls.grid">Grid</span></button>
             </div>
             <div class="board-control-group control-zoom">
               <button id="zoomOut" class="zoom-button" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M8 10.5h5M15.5 15.5l4 4"></path></svg></button>
               <span id="zoomReadout" class="zoom-readout">100%</span>
               <button id="zoomIn" class="zoom-button" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M8 10.5h5m-2.5-2.5v5M15.5 15.5l4 4"></path></svg></button>
-              <button id="fitBoard" class="control-button fit-button" type="button" aria-label="Fit board to screen" title="Fit to screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M4 8l6 6m10-6-6 6M4 16l4-4m12 4-4-4"></path></svg><span data-i18n="controls.fit">controls.fit</span></button>
-              <button id="fullscreenToggle" class="control-button fullscreen-button" type="button" aria-label="Expand whiteboard" title="Expand whiteboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"></path></svg><span data-i18n="controls.expand">controls.expand</span></button>
-              <button id="paletteToggle" class="control-button palette-button" type="button" aria-expanded="false" aria-controls="themePopover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"></path><circle cx="7.5" cy="10" r="1"></circle><circle cx="11" cy="6.8" r="1"></circle><circle cx="15.2" cy="7.5" r="1"></circle></svg><span data-i18n="controls.colour">controls.colour</span></button>
+              <button id="fitBoard" class="control-button fit-button" type="button" aria-label="Fit board to screen" title="Fit to screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M4 8l6 6m10-6-6 6M4 16l4-4m12 4-4-4"></path></svg><span data-i18n="controls.fit">Fit</span></button>
+              <button id="fullscreenToggle" class="control-button fullscreen-button" type="button" aria-label="Expand whiteboard" title="Expand whiteboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"></path></svg><span data-i18n="controls.expand">Expand</span></button>
+              <button id="paletteToggle" class="control-button palette-button" type="button" aria-expanded="false" aria-controls="themePopover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"></path><circle cx="7.5" cy="10" r="1"></circle><circle cx="11" cy="6.8" r="1"></circle><circle cx="15.2" cy="7.5" r="1"></circle></svg><span data-i18n="controls.colour">Colour</span></button>
             </div>
           </div>
-          <div class="board-footnote"><span class="tiny-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><span data-i18n="dashboard.boardPrivacy">dashboard.boardPrivacy</span><span id="liveStatus" class="live-status" aria-live="polite"></span></div>
+          <div class="board-footnote"><span class="tiny-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><span data-i18n="dashboard.boardPrivacy">Example workspace · keep confidential client information out of AI prompts</span><span id="liveStatus" class="live-status" aria-live="polite"></span></div>
         </section>
       </main>
 
       <div id="contextScrim" class="context-scrim" hidden=""></div>
       <aside id="insightPanel" class="insight-panel" aria-label="Case details and AI assistant">
         <div class="insight-panel-header">
-          <div><span class="panel-overline" data-i18n="panel.eyebrow">panel.eyebrow</span><h2 data-i18n="panel.title">panel.title</h2></div>
+          <div><span class="panel-overline" data-i18n="panel.eyebrow">MATTER DESK</span><h2 data-i18n="panel.title">Case context</h2></div>
           <button id="contextClose" class="icon-button panel-close" type="button" aria-label="Close case details" title="Close panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
         </div>
         <div class="panel-tabs" role="tablist" aria-label="Matter desk views">
-          <button id="caseTab" class="panel-tab is-selected" type="button" role="tab" aria-selected="true" data-panel-tab="case"><span data-i18n="panel.caseTab">panel.caseTab</span></button>
-          <button id="assistantTab" class="panel-tab" type="button" role="tab" aria-selected="false" data-panel-tab="assistant"><span data-i18n="panel.aiTab">panel.aiTab</span><span class="ai-indicator"></span></button>
+          <button id="caseTab" class="panel-tab is-selected" type="button" role="tab" aria-selected="true" data-panel-tab="case"><span data-i18n="panel.caseTab">Case details</span></button>
+          <button id="assistantTab" class="panel-tab" type="button" role="tab" aria-selected="false" data-panel-tab="assistant"><span data-i18n="panel.aiTab">AI copilot</span><span class="ai-indicator"></span></button>
         </div>
 
         <div id="casePanel" class="case-panel" role="tabpanel">
@@ -753,90 +780,111 @@
             <div class="detail-card-top"><span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h8l4 4V20H6zM14 4.5v4h4M9 12h6M9 15.5h4"></path></svg></span><span id="detailStatus" class="status-chip status-small">Active intake</span></div>
             <h3 id="detailName">Riverside Tenants v. Northside Property</h3>
             <p id="detailDescription">A household is responding to a notice to vacate.</p>
-            <div class="detail-facts"><div><span data-i18n="panel.client">panel.client</span><strong id="detailClient">M. Rivera · sample</strong></div><div><span data-i18n="panel.nextDate">panel.nextDate</span><strong id="detailDate">Dec 18, 2026</strong></div><div><span data-i18n="panel.category">panel.category</span><strong id="detailCategory">Housing · Eviction defense</strong></div></div>
-            <div class="detail-progress"><div class="metric-label-row"><span data-i18n="panel.preparation">panel.preparation</span><strong id="detailProgress">40%</strong></div><div class="progress-track"><span id="detailProgressBar" style="width:40%"></span></div></div>
-            <div class="detail-actions"><button id="editCasePanelButton" class="soft-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8.2 15.8 5 4.8 16z"></path></svg><span data-i18n="panel.editCase">panel.editCase</span></button><button id="addNoteButton" class="soft-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-i18n="panel.addNote">panel.addNote</span></button></div>
+            <div class="detail-facts"><div><span data-i18n="panel.client">Client / contact</span><strong id="detailClient">M. Rivera · sample</strong></div><div><span data-i18n="panel.nextDate">Next important date</span><strong id="detailDate">Dec 18, 2026</strong></div><div><span data-i18n="panel.category">Area of support</span><strong id="detailCategory">Housing · Eviction defense</strong></div></div>
+            <div class="detail-progress"><div class="metric-label-row"><span data-i18n="panel.preparation">Preparation</span><strong id="detailProgress">40%</strong></div><div class="progress-track"><span id="detailProgressBar" style="width:40%"></span></div></div>
+            <div class="detail-actions"><button id="editCasePanelButton" class="soft-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8.2 15.8 5 4.8 16z"></path></svg><span data-i18n="panel.editCase">Edit case</span></button><button id="addNoteButton" class="soft-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-i18n="panel.addNote">Add note</span></button></div>
           </div>
-          <div class="panel-section-heading"><h3 data-i18n="panel.recentNotes">panel.recentNotes</h3><span id="noteCount" class="section-count">0</span></div>
+          <div class="panel-section-heading"><h3 data-i18n="panel.recentNotes">Recent notes</h3><span id="noteCount" class="section-count">0</span></div>
           <div id="notesList" class="notes-list"></div>
-          <div class="panel-quick-links"><button type="button" data-face="points"><span class="quick-link-icon quick-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg></span><span data-i18n="panel.viewPoints">panel.viewPoints</span><svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg></button><button type="button" data-face="documents"><span class="quick-link-icon quick-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l5 5V20H7zM14 3.5V9h5M10 13h6"></path></svg></span><span data-i18n="panel.viewFiles">panel.viewFiles</span><svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg></button></div>
-          <p class="panel-legal-note" data-i18n="panel.legalNote">panel.legalNote</p>
+          <div class="panel-quick-links"><button type="button" data-face="points"><span class="quick-link-icon quick-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg></span><span data-i18n="panel.viewPoints">View objectives</span><svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg></button><button type="button" data-face="documents"><span class="quick-link-icon quick-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l5 5V20H7zM14 3.5V9h5M10 13h6"></path></svg></span><span data-i18n="panel.viewFiles">Open documents</span><svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg></button></div>
+          <p class="panel-legal-note" data-i18n="panel.legalNote">This workspace helps organize information. It does not provide legal advice or replace an advocate.</p>
         </div>
 
         <div id="assistantPanel" class="assistant-panel" role="tabpanel" hidden="">
-          <div class="assistant-intro"><div class="assistant-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-4.7 15.6L6.5 21l3.2-1.1A8.5 8.5 0 1 0 12 3.5Z"></path><path d="M9 12h.01M12 12h.01M15 12h.01"></path></svg></div><div><strong data-i18n="assistant.name">assistant.name</strong><span data-i18n="assistant.availability">assistant.availability</span></div></div>
-          <div id="chatMessages" class="chat-messages" aria-live="polite"><div id="chatEmpty" class="chat-empty" data-i18n="assistant.welcome">assistant.welcome</div></div>
+          <div class="assistant-intro"><div class="assistant-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-4.7 15.6L6.5 21l3.2-1.1A8.5 8.5 0 1 0 12 3.5Z"></path><path d="M9 12h.01M12 12h.01M15 12h.01"></path></svg></div><div><strong data-i18n="assistant.name">Casework copilot</strong><span data-i18n="assistant.availability">Organize information and next steps</span></div></div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite"><div id="chatEmpty" class="chat-empty" data-i18n="assistant.welcome">Ask for help organizing a matter, understanding a document, or planning a next step.</div></div>
           <div id="chatStatus" class="chat-status" aria-live="polite"></div>
           <form id="assistantForm" class="assistant-form">
-            <label class="sr-only" for="chatInput" data-i18n="assistant.inputLabel">assistant.inputLabel</label>
-            <textarea id="chatInput" rows="2" maxlength="2000" placeholder="assistant.inputPlaceholder" data-i18n-placeholder="assistant.inputPlaceholder"></textarea>
-            <div class="assistant-form-bottom"><span data-i18n="assistant.inputHint">assistant.inputHint</span><button id="sendChat" class="send-button" type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7-3-7Zm3 7h13"></path></svg></button></div>
+            <label class="sr-only" for="chatInput" data-i18n="assistant.inputLabel">Message the legal aid copilot</label>
+            <textarea id="chatInput" rows="2" maxlength="2000" placeholder="Ask a general question…" data-i18n-placeholder="assistant.inputPlaceholder"></textarea>
+            <div class="assistant-form-bottom"><span data-i18n="assistant.inputHint">Avoid names, addresses, and confidential details.</span><button id="sendChat" class="send-button" type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7-3-7Zm3 7h13"></path></svg></button></div>
           </form>
-          <p class="panel-legal-note" data-i18n="assistant.disclaimer">assistant.disclaimer</p>
+          <p class="panel-legal-note" data-i18n="assistant.disclaimer">AI can make mistakes. Confirm deadlines, laws, and advice with a qualified legal advocate.</p>
         </div>
       </aside>
     </div>
 
     <div id="voiceScrim" class="drawer-scrim" hidden=""></div>
     <aside id="voiceDrawer" class="voice-drawer" aria-label="Voice AI assistant" aria-hidden="true" hidden="">
-      <div class="drawer-heading"><div><span class="panel-overline" data-i18n="voice.eyebrow">voice.eyebrow</span><h2 data-i18n="voice.title">voice.title</h2></div><button id="voiceClose" class="icon-button" type="button" aria-label="Close voice assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
-      <p class="voice-description" data-i18n="voice.description">voice.description</p>
-      <div class="voice-status-row"><span id="voiceStatusDot" class="voice-status-dot"></span><span id="voiceStatus" data-i18n="voice.inactive">voice.inactive</span></div>
+      <div class="drawer-heading"><div><span class="panel-overline" data-i18n="voice.eyebrow">VOICE WORKSPACE</span><h2 data-i18n="voice.title">Talk through the case</h2></div><button id="voiceClose" class="icon-button" type="button" aria-label="Close voice assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+      <p class="voice-description" data-i18n="voice.description">Use voice only when you choose. Your microphone is off until you start it.</p>
+      <div class="voice-status-row"><span id="voiceStatusDot" class="voice-status-dot"></span><span id="voiceStatus" data-i18n="voice.inactive">Microphone off</span></div>
       <button id="micButton" class="mic-button" type="button" aria-pressed="false" aria-label="Start voice recognition">
         <span class="mic-rings" aria-hidden="true"><i></i><i></i><i></i></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"></path></svg>
       </button>
       <div class="voice-wave" id="voiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p id="voiceTranscript" class="voice-transcript" aria-live="polite" data-i18n="voice.transcriptHint">voice.transcriptHint</p>
+      <p id="voiceTranscript" class="voice-transcript" aria-live="polite" data-i18n="voice.transcriptHint">Your spoken request will appear here.</p>
       <form id="voiceCommandForm" class="voice-command-form">
-        <label class="sr-only" for="voiceCommandInput" data-i18n="voice.commandLabel">voice.commandLabel</label>
-        <input id="voiceCommandInput" type="text" maxlength="500" placeholder="voice.commandPlaceholder" data-i18n-placeholder="voice.commandPlaceholder">
+        <label class="sr-only" for="voiceCommandInput" data-i18n="voice.commandLabel">Type a voice command</label>
+        <input id="voiceCommandInput" type="text" maxlength="500" placeholder="Try “show the mapping”" data-i18n-placeholder="voice.commandPlaceholder">
         <button type="submit" aria-label="Run command"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7-3-7Zm3 7h13"></path></svg></button>
       </form>
-      <div class="voice-quick-commands"><span data-i18n="voice.tryLabel">voice.tryLabel</span><button type="button" data-voice-command="Show the overview" data-i18n="voice.exampleOverview">voice.exampleOverview</button><button type="button" data-voice-command="Rotate to mapping" data-i18n="voice.exampleMapping">voice.exampleMapping</button><button type="button" data-voice-command="Zoom in" data-i18n="voice.exampleZoom">voice.exampleZoom</button></div>
-      <div class="voice-settings"><label for="voiceSelect" data-i18n="voice.voiceLabel">voice.voiceLabel</label><select id="voiceSelect"><option value="" data-i18n="voice.defaultVoice">voice.defaultVoice</option></select><div class="voice-playback"><button id="speakSummaryButton" class="soft-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"></path></svg><span data-i18n="voice.readSummary">voice.readSummary</span></button><button id="stopSpeakingButton" class="soft-button" type="button" data-i18n="voice.stop">voice.stop</button></div></div>
-      <p class="voice-privacy" data-i18n="voice.privacy">voice.privacy</p>
+      <div class="voice-quick-commands"><span data-i18n="voice.tryLabel">Try</span><button type="button" data-voice-command="Show the overview" data-i18n="voice.exampleOverview">Show overview</button><button type="button" data-voice-command="Rotate to mapping" data-i18n="voice.exampleMapping">Open mapping</button><button type="button" data-voice-command="Zoom in" data-i18n="voice.exampleZoom">Zoom in</button></div>
+      <div class="voice-settings"><label for="voiceSelect" data-i18n="voice.voiceLabel">Read responses aloud</label><select id="voiceSelect"><option value="" data-i18n="voice.defaultVoice">Choose a voice</option></select><div class="voice-playback"><button id="speakSummaryButton" class="soft-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"></path></svg><span data-i18n="voice.readSummary">Read case summary</span></button><button id="stopSpeakingButton" class="soft-button" type="button" data-i18n="voice.stop">Stop</button></div></div>
+      <p class="voice-privacy" data-i18n="voice.privacy">Speech recognition depends on your browser. Avoid saying confidential client details.</p>
     </aside>
 
     <input id="fileInput" class="sr-only" type="file" multiple="" accept=".pdf,.doc,.docx,.txt,.md,.json,.csv,.xlsx,.pptx,.zip,.html,.js,.css,.png,.jpg,.jpeg,.svg,.webp">
 
     <div id="modalOverlay" class="modal-overlay" hidden="">
       <section id="workspaceModal" class="workspace-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalHint">
-        <div class="modal-heading"><div><span class="panel-overline" data-i18n="modal.eyebrow">modal.eyebrow</span><h2 id="modalTitle">Create case</h2></div><button id="modalClose" class="icon-button" type="button" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+        <div class="modal-heading"><div><span class="panel-overline" data-i18n="modal.eyebrow">WORKSPACE</span><h2 id="modalTitle">Create case</h2></div><button id="modalClose" class="icon-button" type="button" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
         <p id="modalHint" class="modal-hint"></p>
         <form id="modalForm">
           <div id="modalNameGroup" class="form-group"><label id="modalNameLabel" for="modalName">Case name</label><input id="modalName" type="text" maxlength="100" autocomplete="off"></div>
           <div id="modalDescriptionGroup" class="form-group"><label id="modalDescriptionLabel" for="modalDescription">Short summary</label><textarea id="modalDescription" rows="3" maxlength="500"></textarea></div>
           <div id="modalBodyGroup" class="form-group" hidden=""><label id="modalBodyLabel" for="modalBody">Note</label><textarea id="modalBody" rows="4" maxlength="1000"></textarea></div>
-          <div id="priorityGroup" class="form-group" hidden=""><label for="modalPriority" data-i18n="modal.priorityLabel">modal.priorityLabel</label><select id="modalPriority"><option value="normal" data-i18n="priority.normal">priority.normal</option><option value="high" data-i18n="priority.high">priority.high</option><option value="urgent" data-i18n="priority.urgent">priority.urgent</option></select></div>
+          <div id="priorityGroup" class="form-group" hidden=""><label for="modalPriority" data-i18n="modal.priorityLabel">Priority</label><select id="modalPriority"><option value="normal" data-i18n="priority.normal">Normal</option><option value="high" data-i18n="priority.high">High</option><option value="urgent" data-i18n="priority.urgent">Urgent</option></select></div>
           <div id="infoOnly" class="info-only" hidden=""></div>
           <div id="modalError" class="modal-error" role="alert" hidden=""></div>
-          <div class="modal-actions"><button id="modalCancel" class="soft-button" type="button" data-i18n="common.cancel">common.cancel</button><button id="modalSubmit" class="primary-button" type="submit">Save</button></div>
+          <div class="modal-actions"><button id="modalCancel" class="soft-button" type="button" data-i18n="common.cancel">Cancel</button><button id="modalSubmit" class="primary-button" type="submit">Save</button></div>
         </form>
       </section>
     </div>
 
     <div id="accountOverlay" class="modal-overlay" hidden="">
       <section id="accountDialog" class="workspace-modal account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-describedby="accountHint">
-        <div class="modal-heading"><div><span class="panel-overline" data-i18n="account.eyebrow">account.eyebrow</span><h2 id="accountTitle" data-i18n="account.title">account.title</h2></div><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
-        <p id="accountHint" class="modal-hint" data-i18n="account.intro">account.intro</p>
-        <div id="accountProfile" class="account-profile" hidden=""><span class="account-avatar" id="accountAvatar">GH</span><div><strong id="accountName"></strong><small data-i18n="account.connected">account.connected</small></div><button id="accountSignOut" class="text-close" type="button" data-i18n="account.signOut">account.signOut</button></div>
+        <div class="modal-heading"><div><span class="panel-overline" data-i18n="account.eyebrow">ACCOUNT &amp; DEPLOYMENT</span><h2 id="accountTitle" data-i18n="account.title">Workspace account &amp; GitHub publishing</h2></div><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+        <p id="accountHint" class="modal-hint" data-i18n="account.intro">Create or sign in to a local workspace profile, then connect GitHub separately to commit and publish the app.</p>
+        <section class="workspace-auth" aria-labelledby="workspaceAuthTitle">
+          <div class="workspace-auth-heading"><h3 id="workspaceAuthTitle" data-i18n="account.localTitle">Workspace profile</h3><p data-i18n="account.localIntro">Optional local sign-up/sign-in for this workspace prototype. This is not a remote account and does not verify email.</p></div>
+          <div class="workspace-auth-tabs" role="tablist" aria-label="Workspace account options">
+            <button id="workspaceSignInTab" class="workspace-auth-tab is-selected" type="button" role="tab" aria-selected="true" data-i18n="account.tabSignIn">Sign in</button>
+            <button id="workspaceSignUpTab" class="workspace-auth-tab" type="button" role="tab" aria-selected="false" data-i18n="account.tabSignUp">Create profile</button>
+          </div>
+          <form id="workspaceAuthForm" class="workspace-auth-form">
+            <div id="workspaceAuthNameGroup" class="form-group" hidden=""><label for="workspaceAuthName" data-i18n="account.nameLabel">Name</label><input id="workspaceAuthName" type="text" maxlength="80" autocomplete="name"></div>
+            <div class="form-group"><label for="workspaceAuthEmail" data-i18n="account.emailLabel">Email</label><input id="workspaceAuthEmail" type="email" maxlength="254" autocomplete="email" required=""></div>
+            <div class="form-group"><label for="workspaceAuthPassword" data-i18n="account.passwordLabel">Password</label><input id="workspaceAuthPassword" type="password" minlength="10" maxlength="256" autocomplete="current-password" required=""></div>
+            <div id="workspaceAuthConfirmGroup" class="form-group" hidden=""><label for="workspaceAuthConfirm" data-i18n="account.confirmPasswordLabel">Confirm password</label><input id="workspaceAuthConfirm" type="password" minlength="10" maxlength="256" autocomplete="new-password"></div>
+            <p id="workspaceAuthError" class="modal-error" role="alert" hidden=""></p>
+            <button id="workspaceAuthSubmit" class="primary-button workspace-auth-submit" type="submit" data-i18n="account.signInLocal">Sign in to workspace</button>
+            <p class="workspace-auth-note" data-i18n="account.localOnly">Your password is stored as a salted hash in this app's private storage. There is no account server, email recovery, or cross-platform identity.</p>
+          </form>
+          <div id="workspaceSignedIn" class="workspace-signed-in" hidden="">
+            <div><strong id="workspaceAccountName"></strong><span id="workspaceAccountEmail"></span><small data-i18n="account.signedInAs">Signed in to this workspace</small></div>
+            <button id="workspaceSignOut" class="text-close" type="button" data-i18n="account.signOutLocal">Sign out</button>
+          </div>
+        </section>
+        <div class="account-section-label" data-i18n="account.githubSection">GitHub publishing</div>
+        <div id="accountProfile" class="account-profile" hidden=""><span class="account-avatar" id="accountAvatar">GH</span><div><strong id="accountName"></strong><small data-i18n="account.connected">GitHub account connected</small></div><button id="accountSignOut" class="text-close" type="button" data-i18n="account.signOut">Sign out</button></div>
         <form id="githubConnectForm">
-          <div class="form-group"><label for="githubToken" data-i18n="account.tokenLabel">account.tokenLabel</label><input id="githubToken" type="password" autocomplete="off" required="" placeholder="account.tokenPlaceholder" data-i18n-placeholder="account.tokenPlaceholder"><small class="field-note" data-i18n="account.tokenHelp">account.tokenHelp</small></div>
+          <div class="form-group"><label for="githubToken" data-i18n="account.tokenLabel">GitHub personal access token</label><input id="githubToken" type="password" autocomplete="off" required="" placeholder="github_pat_…" data-i18n-placeholder="account.tokenPlaceholder"><small class="field-note" data-i18n="account.tokenHelp">Used only in this tab. Never saved. Grant access only to the target repository.</small></div>
           <div class="account-repo-fields">
-            <div class="form-group"><label for="githubOwner" data-i18n="account.ownerLabel">account.ownerLabel</label><input id="githubOwner" type="text" value="onegayunicorn" autocomplete="off" required=""></div>
-            <div class="form-group"><label for="githubRepo" data-i18n="account.repoLabel">account.repoLabel</label><input id="githubRepo" type="text" value="legalai-foundation" autocomplete="off" required=""></div>
+            <div class="form-group"><label for="githubOwner" data-i18n="account.ownerLabel">Repository owner</label><input id="githubOwner" type="text" value="onegayunicorn" autocomplete="off" required=""></div>
+            <div class="form-group"><label for="githubRepo" data-i18n="account.repoLabel">Repository name</label><input id="githubRepo" type="text" value="legalai-foundation" autocomplete="off" required=""></div>
           </div>
           <p id="githubError" class="modal-error" role="alert" hidden=""></p>
-          <div class="modal-actions account-actions"><a class="soft-button link-button" href="https://github.com/signup" target="_blank" rel="noopener noreferrer" data-i18n="account.createGithub">account.createGithub</a><button id="githubConnectButton" class="primary-button" type="submit" data-i18n="account.signIn">account.signIn</button></div>
+          <div class="modal-actions account-actions"><a class="soft-button link-button" href="https://github.com/signup" target="_blank" rel="noopener noreferrer" data-i18n="account.createGithub">Create a GitHub account</a><button id="githubConnectButton" class="primary-button" type="submit" data-i18n="account.signIn">Connect GitHub token</button></div>
         </form>
         <div id="repoActions" class="repo-actions" hidden="">
-          <div class="repo-summary"><span data-i18n="account.targetRepo">account.targetRepo</span><strong id="repoTarget"></strong><small data-i18n="account.permissions">account.permissions</small></div>
-          <button id="pushRepoButton" class="primary-button" type="button" data-i18n="account.push">account.push</button>
-          <button id="publishPagesButton" class="soft-button" type="button" data-i18n="account.publish">account.publish</button>
+          <div class="repo-summary"><span data-i18n="account.targetRepo">Target repository</span><strong id="repoTarget"></strong><small data-i18n="account.permissions">Token needs repository contents read/write and Pages administration permission.</small></div>
+          <button id="pushRepoButton" class="primary-button" type="button" data-i18n="account.push">Commit app files to GitHub</button>
+          <button id="publishPagesButton" class="soft-button" type="button" data-i18n="account.publish">Enable / update GitHub Pages</button>
           <a id="publishedLink" class="published-link" href="#" target="_blank" rel="noopener noreferrer" hidden=""></a>
           <p id="repoStatus" class="repo-status" role="status" aria-live="polite"></p>
-          <p class="security-note" data-i18n="account.securityNote">account.securityNote</p>
+          <p class="security-note" data-i18n="account.securityNote">This app sends the token only to api.github.com. Disconnect or close this tab to clear it. Never paste a token into chat.</p>
         </div>
       </section>
     </div>
